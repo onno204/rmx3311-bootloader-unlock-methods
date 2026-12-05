@@ -84,6 +84,7 @@ docs/04-cn-crossflash.md     OPLocalUpdate file-swap, decoy anatomy & patching
 docs/05-deep-testing.md      app versions, account quirks, error codes, quota
 docs/06-api-protocol.md      full API v2 protocol (crypto, headers, schema)
 docs/07-endgame-pixelos.md   post-unlock plan and acceptance tests
+artifacts/                   the needed APKs/decoy + hashes + official sources
 scripts/                     sanitized reference implementations
 SOURCES.md                   every source consulted
 ```

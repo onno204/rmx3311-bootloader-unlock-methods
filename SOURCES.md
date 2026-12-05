@@ -3,6 +3,9 @@
 Everything consulted or used during the 2026-12-01 → 2026-12-05 research.
 Accessed December 2026.
 
+Per-file provenance, sizes and SHA-256 hashes for every artifact (APKs, OFP,
+OTAs, decoy package) are in [`artifacts/README.md`](artifacts/README.md).
+
 ## Guides & community
 
 - XDA: *Unlocking Realme GT2 & GT2 Pro bootloader in 2026 (GT8 re-opened)* —

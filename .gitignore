@@ -7,3 +7,7 @@ apply-log.jsonl
 auth.json
 primary-auth.json
 login-session.json
+# never commit multi-GB firmware
+*.ofp
+RMX3310_CN_A12_ota.zip
+PixelOS_*.zip

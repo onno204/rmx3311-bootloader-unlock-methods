@@ -1,0 +1,11 @@
+FILE_HASH=3bVD8bZ+aEBKdMFCXm34eXVUC/KoG3ftaiDqaevBZWE=
+FILE_SIZE=5239015113
+METADATA_HASH=xlWLRVXR1OjcZfk3OzqWC2eBU59p1xhKGqDcO6e0PJk=
+METADATA_SIZE=203053
+ota_target_version=RMX3312_11.A.88_8880_202208162209
+security_patch=2088-08-05
+oplus_update_engine_verify_disable=0
+oplus_separate_soft=216B2
+oplus_rom_version=V12.1
+security_patch_vendor=2088-08-05
+POWERWASH=1
