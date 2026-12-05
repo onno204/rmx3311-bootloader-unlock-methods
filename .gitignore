@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+deeptest_cfg.json
+apply-log.jsonl
+# never commit credential caches
+auth.json
+primary-auth.json
+login-session.json
