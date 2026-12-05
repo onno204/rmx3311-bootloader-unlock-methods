@@ -8,6 +8,13 @@ OTAs, decoy package) are in [`artifacts/README.md`](artifacts/README.md).
 
 ## Guides & community
 
+- Realme **official** BL unlock guide & Deep Testing program rules (CN, by
+  the official "ColorOS升级助手" account) — quota numbers, 7-day unlock-code
+  validity, 60-day per-account rule, official APK/platform-tools downloads:
+  https://www.oppo.cn/shop/thread-402874650-1
+- Official Deep Testing APK (v1.1.1) and platform-tools CDN:
+  `https://rms11.realme.net/SW/APK/DeepTesting-encrypt-realme-09051708.apk`
+  `https://rms11.realme.net/SW/Tools/platform-tools.zip`
 - XDA: *Unlocking Realme GT2 & GT2 Pro bootloader in 2026 (GT8 re-opened)* —
   the India→CN file-swap chain this work is based on:
   https://xdaforums.com/t/guide-unlocking-realme-gt2-gt2-pro-bootloader-in-2026-gt8-re-opened.4823307/

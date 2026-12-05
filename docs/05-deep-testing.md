@@ -59,9 +59,18 @@ that worked here.
 
 ## Quota (the current blocker)
 
-- Realme caps approvals at roughly **200–300 per model per month**,
-  first-come-first-served; sources advise applying on the **1st of the month**.
-  Reset appears to be 00:00 Beijing time (= 16:00 UTC / 17:00 CET).
+Official rules (Realme's own BL-unlock guide, oppo.cn thread 402874650):
+
+- GT series: **300 slots** in the first month after a launch, then **200 slots
+  released on the 1st of each month** until maintenance ends. If full:
+  *"please try again next month"*.
+- **One Realme account may apply for only one device per 60 days** — repeated
+  applications answer "duplicate application". (Fine for a single-device
+  retry loop: only one *successful* application is ever created.)
+- **Unlock codes expire after 7 days** — do the arming within a week of
+  approval or re-apply.
+- Battery ≥ 60% and OEM unlocking enabled (developer options) before the
+  unlock run.
 - Server answers seen: `-1004` *"申请不成功，解锁申请数额已满"* (quota full),
   `-1019` *"不存在申请记录"* (no application record — pre-submit state),
   `-1006` *"已成功提交审核，正在审核"* (under review).
