@@ -88,16 +88,29 @@ it: a bad flash is fixed by writing known-good images again.
 1. `adb reboot edl`, run OplusEdlTool → **Flash Package** → **Load** → select
    the exported `rawprogram0-5.xml` from the backup directory. Rows map to the
    `.img` files automatically.
-2. Selection policy for a restore:
-   - **Protect LUN5: ON** (keeps `oplusdycnvbk`, `oplusstanvbk_a/b`,
-     `oplusreserve1/2`, `DRIVER` — device-unique NV).
-   - **Uncheck** `persist`, `ocdt`, `secdata`, `modemst1`, `modemst2`,
-     `fsg`, `fsc`. These are identical to the backup anyway (they were never
-     overwritten) and rewriting unique data is pure risk.
-   - `userdata` does not appear (excluded at backup time).
-   - Everything else is written.
-3. Green **Write Selected**. ~15 GB, 10–20 min. Do not touch the cable.
-4. First boot after restoring over a foreign state lands in recovery with
+2. **Selection policy for a restore: write EVERYTHING the backup contains** —
+   Protect LUN5 **OFF**, all rows selected, nothing left unmapped
+   ("Double-Click to select file" = row not written!). This includes
+   `modemst1/2`, `fsg`, `fsc` (note: on this device the modem EFS lives
+   **inside LUN5**), the LUN5 NV members (`oplusstanvbk`, `oplusdycnvbk`,
+   `oplusreserve`, `DRIVER`), `persist`, `ocdt`, `secdata`.
+   - A restore writes your device's **own** bytes back — every one of these
+     partitions is device-unique but restoring its own backup is
+     non-destructive. **User data is never touched**: `userdata` is excluded
+     from backups and is the only thing that can trigger a wipe.
+   - The skip-list discipline (protect LUN5 / unique data) applies to
+     flashing **foreign firmware** (OFP/OTA images), NOT to restoring your
+     own backup.
+3. **Lesson learned the hard way (2026-12-05):** a *partial* restore (skipped
+   rows + LUN5 protected) produced a healthy-looking boot with a broken modem
+   stack: `SET_PREFERRED_DATA_MODEM → INTERNAL_ERR (error 38)` looping every
+   5 s in `PhoneSwitcher`, `SST: malformed RIL response … NullPointerException
+   … CellIdentity`, `mVoiceRegState=POWER_OFF`, no bars on either SIM slot,
+   airplane-mode toggles ineffective. EFS-only re-restore did **not** fix it.
+   the complete write did. If you ever see that symptom cluster, re-run the
+   restore with every row selected before debugging anything else.
+4. Green **Write Selected**. ~15 GB, 10–20 min. Do not touch the cable.
+5. First boot after restoring over a foreign state lands in recovery with
    **`boot reason: init_user0_failed`** — the old userdata's encryption
    metadata doesn't match the restored OS. Fix: **Format data** in recovery
    (it may ask for the *current* lock-screen PIN or show a confirmation
